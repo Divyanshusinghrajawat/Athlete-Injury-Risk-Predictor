@@ -49,7 +49,10 @@ st.subheader("Enter Your Athletic Profile Below")
 col1, col2 = st.columns(2)
 
 with col1:
-    player_age = st.number_input("Age", min_value=15, max_value=60, step=1)
+    player_age = st.number_input("Age", min_value=15, max_value=100, step=1)
+
+    if player_age > 60:
+        st.warning("⚠️ Note: Model was trained on athletes aged 15-60. Predictions above 60 may be less accurate.")
     player_weight = st.number_input("Weight (kg)", min_value=30.0, max_value=150.0, step=0.5)
     training_intensity = st.number_input("Training Intensity (0.0 to 1.0)", min_value=0.0, max_value=1.0, step=0.01)
 
